@@ -2,7 +2,7 @@
 
 # Hi, I'm Brot 👋
 
-**把"重工具"塞进"小设备"的人** —— 写 Android 工具链、Rust 和一点点 C
+**把「重工具」塞进「小设备」** —— 在 Android 平板上跑 IDE 和 ESP32 工具链，在 Windows 上写 Rust
 
 [![GitHub](https://img.shields.io/badge/GitHub-Brot588-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Brot588)
 
@@ -12,7 +12,30 @@
 
 ## 🔭 最近在做
 
-### [CodePad](https://github.com/Brot588/CodePad-Android) —— Android 平板上的离线 IDE
+### [EspForge](https://github.com/Brot588/EspForge) —— 平板上的 ESP32 IDE
+
+> 写代码 → 编译 → 烧录 → 看日志 → 崩了定位到源码行，全程不用电脑、不用联网。
+> ESP-IDF 5.2.5 和 xtensa 交叉工具链随资源包导入平板，`idf.py build` 就在本地跑。
+
+<a href="https://github.com/Brot588/EspForge">
+  <img src="https://raw.githubusercontent.com/Brot588/EspForge/main/docs/espforge-editor.png" alt="EspForge" width="100%" />
+</a>
+
+- **本地编译**：官方 ESP-IDF 工程结构（`CMakeLists.txt` + `main/`），切 ESP32 / ESP32-S3 自动 `set-target`
+- **USB 直连烧录**：自己实现的 esptool 协议；ESP32-S3 走原生 USB-JTAG，不需要串口芯片
+- **崩溃回溯解码**：`Guru Meditation` / `Backtrace` 解析成 `main.c:42`，点一下跳到编辑器那一行
+- **git + 真 PTY 终端**：内置 git，`idf.py`、`vim`、`top` 都能跑
+- 难点全在底层：glibc 工具链要跑在 bionic 上、App 的 seccomp 会把 glibc 杀掉、离线环境没有 venv —— 各绕过一遍
+
+<p>
+  <a href="https://github.com/Brot588/EspForge/releases/latest">
+    <img src="https://img.shields.io/badge/下载-APK-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download" />
+  </a>
+  <img src="https://img.shields.io/github/v/release/Brot588/EspForge?style=for-the-badge&color=4ea1ff" alt="Release" />
+  <img src="https://img.shields.io/github/license/Brot588/EspForge?style=for-the-badge&color=e0b25c" alt="License" />
+</p>
+
+### [CodePad](https://github.com/Brot588/CodePad-Android) —— 平板上的离线 IDE
 
 > 把 VS Code 的**编辑器**体验搬进平板：Monaco 编辑器 + 内置 C/C++/Rust/Python/JS 工具链，
 > 没网也能编译、下断点、提交 Git。
@@ -23,25 +46,17 @@
 
 - **真 gdb 调试**：gdbserver + 自研 DWARF 解析，Rust 的 `String` / `Vec` / 结构体能直接展开
 - **补全**：clangd（C/C++）、rust-analyzer（Rust）
-- **内置 git 2.56**：改动列表、单文件暂存、diff、提交、历史
+- **内置 git 2.56.1**：改动列表、单文件暂存、diff、提交、历史
 - **HTML 实时预览**：改代码不保存，右侧页面就变
-- 整个工具链随 APK 打包，**不需要 Termux、不需要 root**
-
-<p>
-  <a href="https://github.com/Brot588/CodePad-Android/releases/latest">
-    <img src="https://img.shields.io/badge/下载-APK-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download" />
-  </a>
-  <img src="https://img.shields.io/github/v/release/Brot588/CodePad-Android?style=for-the-badge&color=4ea1ff" alt="Release" />
-  <img src="https://img.shields.io/github/license/Brot588/CodePad-Android?style=for-the-badge&color=e0b25c" alt="License" />
-</p>
+- 工具链随 APK 打包（约 220 MB），**不需要 Termux、不需要 root**；目前是实验版，别当日常工具用
 
 ## 📦 其它东西
 
 | 项目 | 是什么 | 技术 |
 | :-- | :-- | :-- |
-| [**mail**](https://github.com/Brot588/mail-rs) | 原生桌面邮件客户端 | `Rust` · `GPUI` |
-| [**HowToLiveBetter**](https://github.com/Brot588/HowToLiveBetter) | 高性价比人生指南：长寿、理财、法律、医保…每条都标成本和证据等级 | `Markdown` |
-| [**Mygodot**](https://github.com/Brot588/Mygodot) | Godot Engine —— 拿来折腾的 | `C++` |
+| [**pixel-genesis**](https://github.com/Brot588/pixel-genesis) | 像素上帝模拟器：世界自己跑，你只能伸手干预，信仰值会记住你做过什么 | `Rust` · `macroquad` |
+| [**mail**](https://github.com/Brot588/mail-rs) | 原生桌面邮件客户端：IMAP/SMTP、SQLite 本地缓存、多账户、会话聚合 | `Rust` · `GPUI` |
+| [**HowToLiveBetter**](https://github.com/Brot588/HowToLiveBetter) | 高性价比人生指南：772 条建议，每条标成本、收益和证据等级 | `Markdown` |
 
 ## 🧰 顺手用的东西
 
@@ -65,8 +80,9 @@
 
 <p>
   <img src="https://img.shields.io/github/followers/Brot588?style=flat-square&color=4ea1ff&label=followers" />
+  <img src="https://img.shields.io/github/stars/Brot588/EspForge?style=flat-square&color=e0b25c&label=EspForge%20stars" />
   <img src="https://img.shields.io/github/stars/Brot588/CodePad-Android?style=flat-square&color=e0b25c&label=CodePad%20stars" />
-  <img src="https://img.shields.io/github/last-commit/Brot588/CodePad-Android?style=flat-square&color=2ea043&label=CodePad%20last%20commit" />
+  <img src="https://img.shields.io/github/last-commit/Brot588/EspForge?style=flat-square&color=2ea043&label=EspForge%20last%20commit" />
 </p>
 
 </div>
@@ -75,7 +91,7 @@
 
 ## 📫 找我
 
-有问题或想法，开个 [Issue](https://github.com/Brot588/CodePad-Android/issues) 就行。
+有问题或想法，开个 [Issue](https://github.com/Brot588/EspForge/issues) 就行 —— EspForge 和 CodePad 都在收。
 
 <div align="center">
 
