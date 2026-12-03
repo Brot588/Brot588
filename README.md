@@ -50,6 +50,28 @@
 - **HTML 实时预览**：改代码不保存，右侧页面就变
 - 工具链随 APK 打包（约 220 MB），**不需要 Termux、不需要 root**；目前是实验版，别当日常工具用
 
+### [纸阅](https://github.com/Brot588/paperread) —— Windows 上的离线 PDF 阅读器
+
+> 打开文档、按词搜索、跳到命中位置，侧栏顺手给出目录、缩写表、图表索引和术语。
+> **不接模型**，全部是确定性规则；1438 页的技术参考手册打开约 0.6 秒，全文索引加分析约 3 秒。
+
+<a href="https://github.com/Brot588/paperread">
+  <img src="https://raw.githubusercontent.com/Brot588/paperread/main/docs/concepts.png" alt="纸阅" width="100%" />
+</a>
+
+- **搜索**：命中高亮、结果列表、上下跳转，点结果直达那一页并滚到词上
+- **概念面板**：从「中文（ABC）」抽缩写对照（`SPI = 串行外设接口`）、抓表/图标题建索引、按 IDF 挑术语，全部可追溯回原文
+- **阅读**：页面虚拟化、Ctrl+滚轮锚点缩放、整页/适宽、记住进度与窗口位置、暗色夜读
+- **Tauri + pdf.js + Rust**，安装包 3.6 MB，不联网、不上传任何文档
+
+<p>
+  <a href="https://github.com/Brot588/paperread/releases/latest">
+    <img src="https://img.shields.io/badge/下载-MSI-2ea043?style=for-the-badge&logo=windows&logoColor=white" alt="Download" />
+  </a>
+  <img src="https://img.shields.io/github/v/release/Brot588/paperread?style=for-the-badge&color=4ea1ff" alt="Release" />
+  <img src="https://img.shields.io/github/license/Brot588/paperread?style=for-the-badge&color=e0b25c" alt="License" />
+</p>
+
 ## 📦 其它东西
 
 | 项目 | 是什么 | 技术 |
@@ -82,6 +104,7 @@
   <img src="https://img.shields.io/github/followers/Brot588?style=flat-square&color=4ea1ff&label=followers" />
   <img src="https://img.shields.io/github/stars/Brot588/EspForge?style=flat-square&color=e0b25c&label=EspForge%20stars" />
   <img src="https://img.shields.io/github/stars/Brot588/CodePad-Android?style=flat-square&color=e0b25c&label=CodePad%20stars" />
+  <img src="https://img.shields.io/github/stars/Brot588/paperread?style=flat-square&color=e0b25c&label=paperread%20stars" />
   <img src="https://img.shields.io/github/last-commit/Brot588/EspForge?style=flat-square&color=2ea043&label=EspForge%20last%20commit" />
 </p>
 
@@ -91,7 +114,7 @@
 
 ## 📫 找我
 
-有问题或想法，开个 [Issue](https://github.com/Brot588/EspForge/issues) 就行 —— EspForge 和 CodePad 都在收。
+有问题或想法，开个 [Issue](https://github.com/Brot588/paperread/issues) 就行 —— EspForge、CodePad 和纸阅都在收。
 
 <div align="center">
 
